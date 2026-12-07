@@ -2,8 +2,6 @@
   "env": {
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
   },
-  "model": "opus",
-  "autoMemoryEnabled": false,
   "hooks": {
     "PostToolUse": [
       {
@@ -37,7 +35,9 @@
     "code-review@claude-plugins-official": true,
     "ruby-lsp@claude-plugins-official": true,
     "sentry-mcp@sentry-mcp": true,
-    "figma@claude-plugins-official": true
+    "figma@claude-plugins-official": true,
+    "humanizer@humanizer": true,
+    "datadog@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "sentry-mcp": {
@@ -45,15 +45,51 @@
         "source": "github",
         "repo": "getsentry/sentry-mcp"
       }
+    },
+    "humanizer": {
+      "source": {
+        "source": "github",
+        "repo": "blader/humanizer"
+      }
     }
   },
   "effortLevel": "high",
   "modelSettings": {
     "claude-opus-5-5": {
-      "effortLevel": "high"
+      "effortLevel": "high",
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-2": {
+      "effortLevel": "high",
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-haiku-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-1": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-8": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-7": {
+      "autoCompactWindow": 1000000
     }
   },
   "tui": "fullscreen",
+  "autoMemoryEnabled": false,
   "skipWorkflowUsageWarning": true,
   "editorMode": "vim",
   "teammateMode": "in-process"
