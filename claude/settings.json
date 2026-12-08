@@ -37,7 +37,9 @@
     "sentry-mcp@sentry-mcp": true,
     "figma@claude-plugins-official": true,
     "humanizer@humanizer": true,
-    "datadog@claude-plugins-official": true
+    "datadog@claude-plugins-official": true,
+    "silverfin-labs@silverfin-labs": true,
+    "playwright@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "sentry-mcp": {
@@ -50,6 +52,12 @@
       "source": {
         "source": "github",
         "repo": "blader/humanizer"
+      }
+    },
+    "silverfin-labs": {
+      "source": {
+        "source": "directory",
+        "path": "/Users/dimitar/Code/Silverfin/deep-review"
       }
     }
   },
