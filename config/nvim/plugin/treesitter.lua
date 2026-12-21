@@ -94,12 +94,10 @@ vim.schedule(function()
   -- nvim-treesitter (main branch) stores queries in runtime/queries/ instead of
   -- queries/ at the repo root. Add the runtime/ subdirectory to rtp so Neovim
   -- can find highlight/indent/fold queries for all languages.
-  for _, plug in ipairs(vim.pack.get()) do
-    if plug.spec.name == 'nvim-treesitter' then
-      vim.opt.rtp:append(plug.path .. '/runtime')
-      break
-    end
-  end
+  -- info = false skips the git calls that vim.pack.get() otherwise runs, and
+  -- blocks on, for every plugin; they delay the first screen redraw.
+  local plug = vim.pack.get({ 'nvim-treesitter' }, { info = false })[1]
+  vim.opt.rtp:append(plug.path .. '/runtime')
 
   ts = require('nvim-treesitter')
 
