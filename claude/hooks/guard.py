@@ -13,6 +13,7 @@ GLAB_WRITES = {"note", "create", "update", "close", "reopen", "merge", "approve"
 API_FIELDS = re.compile(r"-[fF]|--(raw-)?field|--input|--form")
 # A digit and a letter are both required, so plain numbers and words such as "defaced" do not match.
 COMMIT_REFERENCE = re.compile(r"\b(in|by|commit|sha):?\s+`?(?=[0-9a-f]*\d)(?=\d*[a-f])[0-9a-f]{7,40}\b", re.I)
+TOKEN = re.compile(r"\b(sntry[a-z]_|glpat-|gh[pousr]_|github_pat_|xox[abprs]-|AKIA|sk-ant-)[\w-]{16,}")
 
 
 def decide(decision, reason):
@@ -77,6 +78,8 @@ def check_delete(words, cwd):
 
 
 def check_bash(command, cwd):
+    if TOKEN.search(command):
+        decide("deny", "This command contains a token, and approvals and logs would save it. Use the tool's own login.")
     if not re.search(r"\bglab\b|\brm\b", command):
         return
     try:

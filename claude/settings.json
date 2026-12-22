@@ -132,7 +132,9 @@
       "Bash(git push *--force)",
       "Bash(git push *--force *)",
       "Bash(git push -f *)",
-      "Bash(git push * -f)"
+      "Bash(git push * -f)",
+      "Bash(sentry auth token *)",
+      "Bash(sentry auth status *--show-token*)"
     ],
     "ask": [
       "Bash(git push *)",

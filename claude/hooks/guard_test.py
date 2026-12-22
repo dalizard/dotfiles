@@ -75,6 +75,13 @@ class GuardTest(unittest.TestCase):
         self.assertEqual(self.bash(f"glab api -X POST {url} -f body='Done, in 1234567 rows'"), "ask")
         self.assertEqual(self.bash("glab issue note 12 -m 'Broken in 5ebcdea704'"), "ask")
 
+    def test_denies_commands_that_contain_a_token(self):
+        for prefix in ("sntryu_", "glpat-", "ghp_", "github_pat_", "xoxb-", "AKIA", "sk-ant-"):
+            with self.subTest(prefix):
+                self.assertEqual(self.bash(f"TOKEN={prefix}{'A1B2' * 6} curl example.com"), "deny")
+        self.assertIsNone(self.bash("TOKEN=$(cat file) curl example.com"))
+        self.assertIsNone(self.bash("grep -rE 'sntryu_[a-f0-9]+' ."))
+
     def test_asks_before_deleting_tracked_tests(self):
         for command in (
             "rm spec/models/a_spec.rb",

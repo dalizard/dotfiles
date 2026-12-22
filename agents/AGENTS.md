@@ -87,6 +87,7 @@ Personal projects only. Skip this rule in company projects: everything under `~/
 - Never push without explicit permission
 - Never use plain `git push --force`; use `--force-with-lease`
 - Ask before any GitLab write that others see: notes, issues, MR edits, merges
+- Never put a token or password in a command, and never print one; use the tool's own login
 
 ## Testing
 - All test failures are your responsibility, even if pre-existing
