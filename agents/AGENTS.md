@@ -80,7 +80,7 @@ For every feature/bugfix:
 - If a comment does not add verified, durable value, do not add it
 
 ### File Header Rule (Mandatory)
-Every code file must start with a brief 2-line comment; each line begins with: `ABOUTME: `
+Personal projects only. Skip this rule in company projects: everything under `~/Code/Silverfin`, and git worktrees of those repos in other folders. Every code file must start with a brief 2-line comment; each line begins with: `ABOUTME: `
 
 ## Version Control
 - If repo is not in git, stop and ask before initializing
