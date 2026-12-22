@@ -41,6 +41,7 @@ config/mimeapps.list
 config/nnn/.history
 config/nvm
 config/pulse
+config/sentry
 config/shopify
 config/slack-term/config
 config/syncthing
