@@ -27,6 +27,17 @@
           }
         ]
       }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.claude/hooks/guard.py\""
+          }
+        ]
+      }
     ]
   },
   "statusLine": {
@@ -105,5 +116,37 @@
   "autoMemoryEnabled": false,
   "skipWorkflowUsageWarning": true,
   "editorMode": "vim",
-  "teammateMode": "in-process"
+  "teammateMode": "in-process",
+  "permissions": {
+    "deny": [
+      "Bash(git commit *--no-verify*)",
+      "Bash(git commit -n *)",
+      "Bash(git push *--no-verify*)",
+      "Bash(git -C * --no-verify*)",
+      "Bash(git add -A *)",
+      "Bash(git add --all *)",
+      "Bash(git add . *)",
+      "Bash(git -C * add -A)",
+      "Bash(git -C * add --all)",
+      "Bash(git -C * add .)",
+      "Bash(git push *--force)",
+      "Bash(git push *--force *)",
+      "Bash(git push -f *)",
+      "Bash(git push * -f)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(git -C * push)",
+      "Bash(git -C * push *)",
+      "Bash(git init *)",
+      "Bash(sf-instance destroy *)",
+      "Bash(*/sf-instance destroy *)",
+      "Bash(herdr server stop *)",
+      "Bash(herdr session stop *)",
+      "Bash(herdr session delete *)",
+      "Bash(herdr workspace close *)",
+      "Bash(herdr tab close *)",
+      "Bash(herdr pane close *)"
+    ]
+  }
 }

@@ -83,8 +83,10 @@ Personal projects only. Skip this rule in company projects: everything under `~/
 - Track all non-trivial changes in git
 - Commit frequently (including journal entries)
 - Never skip/disable pre-commit hooks
-- Never use `git add -A` without checking `git status` first
+- Never use `git add -A`, `git add --all` or `git add .`; stage files by path
 - Never push without explicit permission
+- Never use plain `git push --force`; use `--force-with-lease`
+- Ask before any GitLab write that others see: notes, issues, MR edits, merges
 
 ## Testing
 - All test failures are your responsibility, even if pre-existing
