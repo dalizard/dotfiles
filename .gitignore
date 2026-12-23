@@ -72,6 +72,7 @@ config/claude-code/mcp_servers.json
 ## fisher
 config/fish/functions/fisher.fish
 config/fish/completions/fisher.fish
+config/fish/fisher_records
 
 # fish-ssh-agent
 config/fish/functions/__ssh_agent_is_started.fish
